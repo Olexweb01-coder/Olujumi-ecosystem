@@ -7,8 +7,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const naira=n=>'₦'+Number(n).toLocaleString('en-NG'),first=n=>String(n).trim().split(' ')[0],me=()=>S.name||'Adaeze Obi';
 const inits=n=>String(n||'You').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
 const day=(o,f={day:'numeric',month:'short'})=>new Date(Date.now()+o*864e5).toLocaleDateString('en-GB',{timeZone:'Africa/Lagos',...f});
-const act=(...a)=>`data-a="${esc(a.join('|'))}"`;const D=id=>DOORS.find(d=>d.id===id);
-const av=(n,c='')=>{const p=PEOPLE.find(x=>x[0]===n);return `<span class="av ${c}" style="--c:${p?p[2]:'#cf1f2c'}" aria-hidden="true">${esc(inits(n))}</span>`};
+const act=(...a)=>`data-a="${esc(a.join('|'))}"`;const D=id=>id==='bi'?BI:DOORS.find(d=>d.id===id);
+const av=(n,c='')=>{const p=[...PEOPLE,...BPEOPLE].find(x=>x[0]===n);return `<span class="av ${c}" style="--c:${p?p[2]:'#cf1f2c'}" aria-hidden="true">${esc(inits(n))}</span>`};
 const hello=()=>{const h=+new Date().toLocaleString('en-GB',{timeZone:'Africa/Lagos',hour:'numeric',hour12:false});return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
 const plural=(n,a,b=a+'s')=>`${n} ${n===1?a:b}`;
 
@@ -28,7 +28,7 @@ const head=(t,p='',r='')=>`<header class="hd"><div><h1>${t}</h1>${p?`<p>${p}</p>
 const btn=(t,a,c='',i='')=>`<button class="btn ${c}" ${a}>${['plus','check','play','paper-plane-tilt','caret-right'].includes(i)?ic(i,1):''}<span>${t}</span></button>`;
 const more=(t,a)=>`<button class="more" ${a}>${t}${ic('caret-right')}</button>`;
 const ring=(p,l,s='')=>`<div class="ring ${s}" role="img" aria-label="${p} percent"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" pathLength="100" style="--p:${p}"/></svg><b>${l??p+'%'}</b></div>`;
-const tiles=w=>`<nav class="tiles t${NAV[w].m.length-1}" aria-label="Shortcuts">${NAV[w].m.slice(1).map(([k,t,i])=>`<button class="tile g" ${act('nav',w,k)}>${coinic(i)}<span>${t}</span></button>`).join('')}</nav>`;
+const tiles=w=>`<nav class="tiles t${NAV[w].m.filter(x=>x[0]!=='incubator').length-1}" aria-label="Shortcuts">${NAV[w].m.slice(1).filter(x=>x[0]!=='incubator').map(([k,t,i])=>`<button class="tile g" ${act('nav',w,k)}>${coinic(i)}<span>${t}</span></button>`).join('')}</nav>`;
 const empty=(i,t,b='')=>`<div class="empty">${ic(i)}<p>${t}</p>${b}</div>`;
 const events=(w,l=S[w].events)=>`<ul class="rows">${l.map((e,i)=>`<li>${`<span class="date"><b>${esc((e.w.match(/\d+/)||['?'])[0])}</b>${esc((e.w.match(/[A-Z][a-z]{2}(?=,|$| )/g)||['','']).pop())}</span>`}<div class="gr"><h3>${esc(e.t)}</h3><p class="mu">${ic(e.k==='Virtual'?'video-camera':'map-pin')} ${esc(e.k)}, ${esc(e.p)}</p><p class="mu">${ic('clock')} ${esc(e.w)}, ${e.n+(e.go?1:0)} going</p></div>${btn(e.go?'Going':'Join',act('rsvp',w,i),e.go?'on sm':'sm',e.go?'check':'')}</li>`).join('')}</ul>`;
 const eventForm=w=>`<form class="form" ${act('addEvent',w)}><label>Event name<input id="e-t" name="t" required maxlength="60"></label><div class="two"><label>Type<select id="e-k" name="k"><option>Virtual</option><option>Physical</option></select></label><label>Date and time<input id="e-w" name="w" required placeholder="Sat 6 Feb, 4pm" maxlength="40"></label></div><label>Place or link<input id="e-p" name="p" required maxlength="60"></label>${btn('Create event','','','plus')}</form>`;

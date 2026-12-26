@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { publicSettings } from "../settings";
 
 /** Loaded in this order. Each file uses names from the ones before it. */
-export const styles = ["/css/fonts.css", "/css/app.css", "/css/clan.css"];
+export const styles = ["/css/fonts.css", "/css/app.css", "/css/clan.css", "/css/incubator.css", "/css/switch.css"];
 export const scripts = [
   "/settings.js",
   "/js/pins.js",
@@ -15,6 +15,8 @@ export const scripts = [
   "/js/app.js",
   "/js/site.js",
   "/js/clan.js",
+  "/js/incubator.js",
+  "/js/switch.js",
   "/js/motion.js",
   "/js/start.js",
 ];

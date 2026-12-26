@@ -11,11 +11,26 @@ const NAV={
  wr:{m:[['home','Home','house'],['room','Prayer room','hands-praying'],['streak','My streak','flame'],['requests','Prayer requests','envelope-simple'],['events','Events','calendar-dots']],a:[['settings','Manage prayer','sliders-horizontal']]},
  fsh:{m:[['home','Home','house'],['board','Research board','kanban'],['vote','Vote the next topic','thumbs-up'],['tasks','My tasks','clipboard-text'],['published','Published','newspaper']],a:[['approve','Approvals','shield-check']]}};
 const PEOPLE=[['Tomiwa Ade','Brand designer','#2b1a17'],['Kelechi Umeh','Filmmaker','#a85207'],['Zainab Bello','Spoken word poet','#7a1420'],['Seun Alabi','Illustrator','#46561d'],['Ifeoluwa Oni','Fashion maker','#8a3d16'],['Ebube Nwosu','Music producer','#5a2740'],['Boluwatife Ojo','Writer','#a31621'],['Mariam Sule','Photographer','#4b423d']];
+/* The Builder's Incubator: its own people and its own content */
+const BI={id:'bi',name:'The Builder’s Incubator',line:'Build and launch in 90 days',who:'Builder',c:'#ffcf3f'};
+const BPEOPLE=[['Ngozi Eke','','#0f6b5c'],['Musa Bako','','#8a4b08'],['Teni Coker','','#7b2d8e'],['Dapo Ige','','#24406e'],['Halima Garba','','#a5303f'],['Chuka Obi','','#3d5a1a']];
+function biSeed(){return{price:60000,days:90,from:'2026-12-20',to:'2027-01-31',porters:'free',pprice:30000,start:'',end:'',len:90,id:'',paid:0,over:0,next:0,auto:0,rounds:0,log:{},sent:[],offers:[],work:[],
+ chat:[['Ngozi Eke','Four days to launch. Who can break my sign-up page tonight?','8:40'],['Dapo Ige','Send it. I have an old Android that breaks everything.','8:42'],['Teni Coker','I will read every word on it and tell you what confuses me.','8:47']],
+ builds:[{id:1,by:'Ngozi Eke',t:'Stall Ledger',d:'Market women record sales by voice, in their own language.',s:2,day:86,need:['Testers','First customers'],up:[[85,'Voice notes now work in Yoruba and Igbo.'],[71,'Twelve traders used it for a full week.'],[40,'First version works on a small phone.']]},
+  {id:2,by:'Musa Bako',t:'Okada Safe',d:'Share a trip with family in two taps before the bike moves.',s:1,day:52,need:['Developer','Partner to integrate'],up:[[50,'Trip sharing works without data for ten minutes.'],[21,'Rode with nine riders to see what they need.']]},
+  {id:3,by:'Teni Coker',t:'Second Reader',d:'Writers swap one chapter a week and get real notes back.',s:1,day:29,need:['Designer','Honest feedback'],up:[[27,'Six writers are swapping chapters by email.'],[8,'Wrote the rules for giving notes.']]},
+  {id:4,by:'Dapo Ige',t:'Cold Chain',d:'Small fish sellers rent freezer space by the day.',s:0,day:9,need:['Partner to integrate','First customers'],up:[[6,'Found two freezer owners in Makoko.']]},
+  {id:5,by:'Halima Garba',t:'Kitchen Class',d:'Learn one northern dish live, every Saturday.',s:2,day:63,need:['Testers','Designer'],up:[[60,'Three free classes done. Forty people came.']]}],
+ launches:[{id:11,t:'Rent Receipt',d:'Landlords send proper receipts from their phone.',by:'Chuka Obi',day:81,n:34},{id:12,t:'Choir Room',d:'Choirs practise their parts apart, then sing together.',by:'Halima Garba',day:90,n:51}],
+ members:[['Ngozi Eke','Stall Ledger',4,79],['Halima Garba','Kitchen Class',27,51],['Musa Bako','Okada Safe',38,40],['Teni Coker','Second Reader',61,24],['Dapo Ige','Cold Chain',81,8]],
+ reviews:[{by:'Ngozi Eke',s:4,t:'I had this idea for three years. I finished it here because someone asked me about it every day.',ok:1},{by:'Musa Bako',s:3,t:'Riding with other builders kept me honest. I want more people who can code.',ok:0},{by:'Dapo Ige',s:2,t:'I like the people, but nobody has replied to my build page yet.',ok:0}]}}
+const fileDemo=n=>[['Tomiwa Ade','Case study film.mp4','Mon 14 Dec',0,{size:'186 MB',st:'gone'}],[n,'Portfolio drafts.zip','Tue 15 Dec',0,{size:'94 MB',st:'want'}]];
+function clanSeed(){return{price:25000,from:'2026-12-01',to:'2026-12-31',allow:[['08030000417',''],['08030000122','TPC-3108-TOM']]}}
 const CATS=[['Self development','plant'],['Sales','storefront'],['Marketing','megaphone'],['Personal branding','identification-badge'],['Business','briefcase']];
 /* The owner of Olújùmí. Shown only where she is personally involved: mentorship, sessions and certificates. */
 const OWNER=SETTINGS.owner;
 const SESS=SETTINGS.sessions.map(s=>[s.name,s.minutes,s.price,s.about]),TIMES=SETTINGS.sessionTimes;
-const seed=()=>({v:SETTINGS.dataVersion,name:'',keys:{tmm:0,tpc:0,wr:0,fsh:0},owner:0,
+const seed=()=>({v:SETTINGS.dataVersion,name:'',keys:{tmm:0,tpc:0,wr:0,fsh:0,bi:0},owner:0,bi:biSeed(),clan:clanSeed(),
  tmm:{own:[],from:'',last:'c1',work:{},cat:'',cats:[],feed:['Halima bought Find your target market','Chisom finished a module','Bisi booked a clarity call'],
   members:[['Halima Yusuf','Instagram',78],['Chisom Eze','LinkedIn',44],['Bisi Lawal','Instagram',11],['Teni Ojo','LinkedIn',100]],
   goals:[['Wake up before 6 all week',1],['Post twice about my work',0],['Read 20 pages',0]],journal:[],
@@ -29,10 +44,10 @@ const seed=()=>({v:SETTINGS.dataVersion,name:'',keys:{tmm:0,tpc:0,wr:0,fsh:0},ow
    {id:'c5',c:'Business',t:'Money that makes sense',d:'Keep simple records and know your real profit.',p:SETTINGS.coursePrices.c5,legs:[['Records',['Write down every naira']],['Profit',['What you truly made','Pay yourself first']]]},
    {id:'c6',c:'Marketing',t:'Content people save',d:'Posts that teach, get saved and bring people back.',p:SETTINGS.coursePrices.c6,legs:[['Ideas',['Thirty ideas in one hour']],['Make',['Hooks that hold','Film it in one take']]]}],
   done:{}},
- tpc:{myId:'',conn:['Tomiwa Ade','Zainab Bello'],sent:[],incoming:['Ebube Nwosu'],partner:'',asked:'',
+ tpc:{un:{'Zainab Bello':1},myId:'',conn:['Tomiwa Ade','Zainab Bello'],sent:[],incoming:['Ebube Nwosu'],partner:'',asked:'',
   goals:[['Finish the portfolio case study',1],['Send two pitches',0],['Rest on Sunday',0]],
   chat:[['Tomiwa Ade','Morning, Porters. What is everyone building today?','8:02'],['Zainab Bello','I finally finished the poem I have been avoiding since October.','8:05'],['Kelechi Umeh','Read it at the Roundtable please.','8:06']],
-  dm:{'Tomiwa Ade':[['Tomiwa Ade','You owe me an update on that case study.','Yesterday']]},
+  dm:{'Zainab Bello':[['Zainab Bello','The poem is done. Will you read it first, before the others?','8:11']],'Tomiwa Ade':[['Tomiwa Ade','You owe me an update on that case study.','Yesterday']]},
   posts:[{id:1,by:'Kelechi Umeh',q:'My client wants the full film before paying the balance. How do you hold your ground without losing them?',up:6,mine:0,at:'2h',c:[['Boluwatife Ojo','Send a watermarked cut. The clean file goes out when the money lands.'],['Seun Alabi','Put it in the agreement next time. It stops being awkward.']]},
    {id:2,by:'Seun Alabi',q:'I was about to quit illustration in August. This community talked me out of it. My first book cover is out.',up:19,mine:0,at:'5h',c:[['Zainab Bello','I have been waiting to read this post.']]},
    {id:3,by:'Mariam Sule',q:'I need a small, quiet space in Surulere for a two hour shoot this month.',up:3,mine:0,at:'1d',c:[['Ifeoluwa Oni','Use my studio on a weekday morning. Send me a message.']]}],
