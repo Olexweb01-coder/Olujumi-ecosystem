@@ -51,13 +51,13 @@ function owner(){const n=waiting.tmm()+waiting.tpc()+waiting.fsh(),st=[[S.tmm.me
 
 /* ---------- Router ---------- */
 let muted=false;
-const hash=()=>{const h=location.hash.slice(1)||(inApp()?'home':'site'),k=h.indexOf('-');return k<0?[h,'']:[h.slice(0,k),h.slice(k+1)]};
+const hash=()=>{const h=location.hash.slice(1)||'home',k=h.indexOf('-');return k<0?[h,'']:[h.slice(0,k),h.slice(k+1)]};
 function go(w,v=''){const h='#'+w+(v?'-'+v:'');document.body.classList.remove('nav-on');if(location.hash===h){read(true);return}muted=true;location.hash=h;read(true)}
 addEventListener('hashchange',()=>{if(muted){muted=false;return}document.body.classList.remove('nav-on');read(true)});
 function read(fresh){let[w,v]=hash();if(!['site','home','owner','tmm','tpc','bi','wr','fsh'].includes(w))w='home';route=[w,v];show(fresh)}
 function show(fresh){if(route[0]!=='home'||fresh)arr=false;clearInterval(tick);const[w,v]=route,a=$('#app');if(watch&&!(w==='wr'&&base(v)==='room'))stopWatch();
  if(w==='home'){shellFor='';a.innerHTML=home();startHome();save();return}Opening.stop();
- if(w==='site'){shellFor='';a.innerHTML=site();if(fresh)scrollTo(0,0);save();return}
+ if(w==='site'){location.href='/';return}
  if(w==='owner'){if(!S.owner)S.owner=1;shellFor='';a.innerHTML=owner()}
  else if(!can(w)){shellFor='';a.innerHTML=gate(w,v)}
  else{const id=w+S.owner+me();if(shellFor!==id){a.innerHTML=shell(w);shellFor=id}
@@ -136,5 +136,5 @@ const A={
  addEv(d,id){const it=I(id);it.ev.push([d.k,d.s,d.n,first(me()),0]);if(!it.s)it.s=1;re();toast('Finding added.')},vote(id){S.fsh.mine=S.fsh.mine==id?0:+id;re()},ask(d){S.fsh.items.push({id:Date.now(),q:d.q,s:0,owner:'',ev:[]});re();toast('Topic added. People can vote for it now.')},
  serve(id){I(id).s=3;re();burst();toast('Published.')},seatOk(i){const r=S.fsh.req.splice(i,1)[0];if(r.self)S.keys.fsh=1;re();toast(`${first(r.who)} is now a Critic.`)},seatNo(i){const r=S.fsh.req.splice(i,1)[0];if(r.self)S.fsh.ask=0;re();toast('Declined.')}};
 function shutIf(){const m=$('#modal');if(m.open)m.close()}
-if(hash()[0]==='home'){let seen=0;try{seen=localStorage.getItem('olujumi-seen')}catch(e){}intro=seen?'quick':'first'}
+if(hash()[0]==='home'){let seen=0;try{seen=localStorage.getItem('olujumi-seen')}catch(e){}const r=document.referrer;intro=r&&r.startsWith(location.origin)&&!standalone()?'none':seen?'quick':'first'}
 addEventListener('DOMContentLoaded',()=>(document.fonts?.ready||Promise.resolve()).then(()=>read(true)));

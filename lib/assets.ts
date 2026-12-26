@@ -40,7 +40,7 @@ export function version(): string {
 
 /** What the installed app keeps on the phone from the first visit. Photos are kept as they are seen. */
 export function offlineFiles(v: string): string[] {
-  const small = filesIn("img").filter((f) => !f.endsWith(".jpg"));
+  const small = filesIn("img").filter((f) => !f.endsWith(".jpg") && !f.startsWith("/img/w-"));
   const fonts = filesIn("fonts").filter((f) => f.includes("-latin-") && !f.includes("latin-ext"));
-  return ["/", ...[...styles, ...scripts].map((f) => `${f}?v=${v}`), ...small, ...fonts];
+  return ["/app", ...[...styles, ...scripts].map((f) => `${f}?v=${v}`), ...small, ...fonts];
 }

@@ -40,9 +40,28 @@ try {
     const css = readFileSync(new URL(`../public/css/${name}`, import.meta.url), "utf8");
     for (const m of css.matchAll(/url\((\/[^)]+)\)/g)) files.add(m[1]);
   }
+  // Every page of the website: opens, has its own title, a description, one main heading, a preview picture, and no broken links.
+  const titles = new Set();
+  const pages = ["/", "/the-milliporter-maker", "/the-porters-clan", "/werecalibrate", "/food-should-heal", "/the-builders-incubator", "/join", "/download", "/login", "/questions"];
+  for (const path of [...pages, "/app"]) {
+    const r = await fetch(base + path);
+    const h = await r.text();
+    ok(r.status === 200, `Page did not open: ${path}`);
+    for (const m of h.matchAll(/(?:href|src)="(\/[^"#]*)/g)) files.add(m[1]);
+    for (const m of h.matchAll(/srcset="([^"]+)"/g)) for (const x of m[1].split(",")) files.add(x.trim().split(" ")[0]);
+    if (path === "/app") continue;
+    const title = h.match(/<title>(.*?)<\/title>/)?.[1] ?? "";
+    const about = h.match(/name="description" content="(.*?)"/)?.[1] ?? "";
+    ok(title.length > 10 && title.length < 75 && !titles.has(title), `Title needs a look: ${path}`);
+    titles.add(title);
+    ok(about.length > 70 && about.length < 185, `Description needs a look (${about.length} letters): ${path}`);
+    ok((h.match(/<h1[ >]/g) ?? []).length === 1, `Should have one main heading: ${path}`);
+    files.add(new URL(h.match(/property="og:image" content="(.*?)"/)[1]).pathname);
+    JSON.parse(h.match(/application\/ld\+json">(.*?)<\/script>/s)[1]);
+  }
   const sw = await (await fetch(`${base}/sw.js`)).text();
   for (const f of JSON.parse(sw.match(/FILES=(\[.*?\]);/)[1])) files.add(f);
-  for (const f of ["/robots.txt", "/sitemap.xml", "/manifest.webmanifest"]) files.add(f);
+  for (const f of ["/robots.txt", "/llms.txt", "/sitemap.xml", "/manifest.webmanifest"]) files.add(f);
   for (const f of files) ok((await fetch(base + f)).status === 200, `Missing file: ${f}`);
   ok((await fetch(`${base}/no-such-page`)).status === 404, "Unknown pages should answer 404");
   console.log(problems.length ? "" : `All good: ${files.size} files and the security headers checked.`);

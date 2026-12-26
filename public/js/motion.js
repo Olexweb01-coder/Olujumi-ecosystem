@@ -39,7 +39,7 @@ const Motion=(()=>{
  const typing=n=>`<div class="msg typ">${av(n)}<div><small>${esc(first(n))} is typing</small><p class="dots"><i></i><i></i><i></i></p></div></div>`;
  function live(v){clearTimeout(lt);if(route[0]!=='tpc'||S.owner)return;
   const p=LIVE[shown];if(!p||!['home','chat'].includes(v))return;
-  lt=setTimeout(()=>{const c=$('#chat'),m=$('[data-gc]');if(c){c.insertAdjacentHTML('beforeend',typing(p[0]));c.scrollTo({top:c.scrollHeight,behavior:'smooth'})}else if(m)$('#gcm>span').innerHTML=av(p[0]);m.previousElementSibling.textContent=first(p[0]);m.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+  lt=setTimeout(()=>{const c=$('#chat'),m=$('[data-gc]');if(!c&&!m)return;if(c){c.insertAdjacentHTML('beforeend',typing(p[0]));c.scrollTo({top:c.scrollHeight,behavior:'smooth'})}else if(m)$('#gcm>span').innerHTML=av(p[0]);m.previousElementSibling.textContent=first(p[0]);m.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
    lt=setTimeout(()=>{shown++;S.tpc.chat.push([p[0],p[1],'Now']);save();if(c?.isConnected){$('.typ')?.remove();c.insertAdjacentHTML('beforeend',bubbles([[p[0],p[1],'Now']]).replace(/^<div[^>]*>|<\/div>$/g,''));land(c);c.scrollTo({top:c.scrollHeight,behavior:'smooth'})}else if(m?.isConnected){m.textContent=p[1];m.animate([{transform:'scale(.94)'},{transform:'none'}],{duration:500,easing:spring})}const s=c?.isConnected?c.lastElementChild:m;if(s&&inView(s))cheer(s,shown%2?'heart':'thumbs-up',3);live(v)},2100)},3800)}
  const land=c=>{const e=c.lastElementChild;if(e&&!calm())e.animate([{opacity:0,transform:'translateY(22px) scale(.86)'},{opacity:1,transform:'none'}],{duration:520,easing:spring})};let msgs=0;
  /* 7. the countdown rolls */

@@ -10,7 +10,7 @@ addEventListener("install",e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FIL
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("olujumi-")&&n!==NAME).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 const keep=(q,r)=>{if(r.ok&&r.type==="basic"){const c=r.clone();caches.open(NAME).then(x=>x.put(q,c))}return r};
 addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!=="GET"||u.origin!==location.origin)return;
- if(q.mode==="navigate"){if(u.pathname!=="/")return;e.respondWith(fetch(q).then(r=>keep("/",r)).catch(()=>caches.match("/")));return}
+ if(q.mode==="navigate"){const a=u.pathname==="/app"?"/app":u.pathname;e.respondWith(fetch(q).then(r=>keep(a,r)).catch(()=>caches.match(a).then(m=>m||caches.match("/app"))));return}
  if(/^\\/(js|css|img|fonts|icons)\\//.test(u.pathname)||u.pathname==="/settings.js")e.respondWith(caches.open(NAME).then(c=>c.match(q)).then(m=>m||fetch(q).then(r=>keep(q,r))))});
 `;
   return new Response(code, { headers: { "Content-Type": "text/javascript; charset=utf-8" } });

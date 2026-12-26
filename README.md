@@ -17,7 +17,9 @@ This is the approved **preview**. Everything works on screen, with sample people
 ## Where things are
 
 - `settings.ts`: names, prices, session times, and the switches. **Start here.**
-- `app/`: the addresses the website answers to.
+- `lib/web-content.ts`: every word on the public website. **Change the text here.**
+- `lib/web.ts`, `public/css/web.css`, `public/js/web.js`: how the website is built and how it moves.
+- `app/`: the addresses. The website is at `/`, the app is at `/app`.
 - `lib/`: builds the page and the list of files.
 - `next.config.ts`: security headers and caching.
 - `public/js/`: the screens. `opening.js` the opening, `site.js` the website, `app.js` the homepage and actions, `views.js` the communities, `clan.js` private messages, `motion.js` movement, `data.js` sample content.

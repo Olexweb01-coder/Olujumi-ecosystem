@@ -11,7 +11,7 @@ function head(title: string, v = ""): string {
 <meta name="description" content="${text(settings.description)}">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-${settings.searchable ? `<link rel="canonical" href="${url}/">` : '<meta name="robots" content="noindex,nofollow">'}
+<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${text(settings.name)}">
 <meta property="og:title" content="${text(title)}">
@@ -30,7 +30,7 @@ ${settings.searchable ? `<link rel="canonical" href="${url}/">` : '<meta name="r
 ${styles.map((s) => `<link rel="stylesheet" href="${s}${v && `?v=${v}`}">`).join("\n")}`;
 }
 
-/** The one page. The website and the app share it, and the address after # says which screen is open. */
+/** The app. The address after # says which screen is open. The public website is in lib/web.ts. */
 export function mainPage(): string {
   const v = version();
   return `<!DOCTYPE html>
