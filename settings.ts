@@ -8,7 +8,7 @@ export const settings = {
   shortName: "Olújùmí",
   tagline: "Where greatness happens",
   description:
-    "Four communities in one place. Grow yourself, build with others, pray every night, and learn the truth about food.",
+    "Four communities in one place. Pray every night, grow yourself, build with others, and learn the truth about food.",
 
   /** Your own web address once you have a domain, for example "https://olujumi.com". Leave empty to use the Vercel address. */
   siteUrl: "",

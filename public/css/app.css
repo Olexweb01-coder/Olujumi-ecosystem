@@ -385,3 +385,5 @@ html.lite :is(.home .orb,.flame i+i),html.lite .rim::before,html.lite .hero.cand
 /* settings.ts: previewTools */
 html.live :is([data-a=preview],[data-a=replay],.usr .ic){display:none}html.live .usr{pointer-events:none}html.live .stop0{justify-content:flex-end}html.live .htop{min-height:58px}
 .lost{min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:#fff;color:#12141b;font-family:Figtree,sans-serif}.lost img{border-radius:23%;box-shadow:0 12px 30px -8px rgba(20,24,40,.35)}.lost h1{font-size:clamp(30px,6vw,48px);font-weight:800;letter-spacing:-.03em}.lost p{font-size:18px;color:#3a3f4c}.lost a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:17px;background:#12141b;color:#fff;font-weight:700;text-decoration:none;margin-top:8px}
+
+.home.arr .fx1{opacity:.62}.home.arr .fx1 .orb{animation:none}

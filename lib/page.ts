@@ -41,7 +41,7 @@ ${head(`${settings.name}. ${settings.tagline}`, v)}
 <body>
 <div id="app"><noscript><div style="max-width:40rem;margin:12vh auto;padding:0 24px;font:18px/1.6 Figtree,sans-serif">
 <h1>${text(settings.name)}</h1><p><strong>${text(settings.tagline)}</strong></p><p>${text(settings.description)}</p>
-<ul><li>The Milliporter Maker</li><li>The Porters Clan</li><li>WeRecalibrate</li><li>Food Should Heal</li></ul>
+<ul><li>WeRecalibrate</li><li>The Milliporter Maker</li><li>The Porters Clan</li><li>Food Should Heal</li></ul>
 <p>Please turn on JavaScript in your browser to continue.</p></div></noscript></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="modal"></dialog>
